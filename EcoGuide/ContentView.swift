@@ -9,7 +9,7 @@ struct ContentView: View {
             TabView {
                 Tab("Карта", systemImage: "map") {
                     MapView()
-                    
+
                 }
                 Tab("Маршруты", systemImage: "point.bottomleft.forward.to.point.topright.scurvepath") {
                     RoutesView()
@@ -25,7 +25,7 @@ struct ContentView: View {
                 }
             }
         }
-        .padding()
+        
     }
 }
 

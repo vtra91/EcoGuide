@@ -5,20 +5,20 @@ struct MapView: View {
     @State var cameraPos: MapCameraPosition = .region(
         MKCoordinateRegion (
             center: CLLocationCoordinate2D(
-                            latitude: 53.5,    // центр Байкала
-                            longitude: 108.0
-                        ),
-                        span: MKCoordinateSpan(
-                            latitudeDelta: 5.0,   // насколько "широко" смотрим по вертикали
-                            longitudeDelta: 5.0   // насколько "широко" смотрим по горизонтали
-                        )
+                latitude: 53.5,    // центр Байкала
+                longitude: 108.0
+            ),
+            span: MKCoordinateSpan(
+                latitudeDelta: 5.0,   // насколько "широко" смотрим по вертикали
+                longitudeDelta: 5.0   // насколько "широко" смотрим по горизонтали
+            )
         )
-        )
+    )
     @State var searchObject = ""
     @State private var isShowingSheet = true
     var body: some View {
         ZStack {
-            NavigationStack { 
+            NavigationStack {
                 VStack {
                     HStack {
                         Text("Карта")
@@ -34,8 +34,8 @@ struct MapView: View {
                         Image(systemName: "magnifyingglass")
                             .foregroundStyle(.gray)
                         TextField("Найти маршрут или место", text: $searchObject)
-                            
-
+                        
+                        
                     }
                     .padding(8)
                     .overlay {
@@ -47,21 +47,21 @@ struct MapView: View {
                     .padding(4)
                     .contentShape(RoundedRectangle(cornerRadius: 16))
                     Map(position: $cameraPos)
-                                .clipShape(RoundedRectangle(cornerRadius: 16))
-                                .overlay {
-                                    Button (
-                                        action: {},
-                                        label: {
-                                            ZStack {
-                                                Circle()
-                                                    .fill(.white)
-                                                    .frame(width: 30)
-                                                Image(systemName: "teddybear")
-                                            }
-                                                
-                                            }
-                                    )
+                        .clipShape(RoundedRectangle(cornerRadius: 16))
+                        .overlay {
+                            Button (
+                                action: {},
+                                label: {
+                                    ZStack {
+                                        Circle()
+                                            .fill(.white)
+                                            .frame(width: 30)
+                                        Image(systemName: "teddybear")
+                                    }
+                                    
                                 }
+                            )
+                        }
                     //            .padding()
                 }
                 .sheet(isPresented: $isShowingSheet) {
@@ -81,14 +81,13 @@ struct MapView: View {
                     
                     Spacer()
                 }
-
+                
             }
         }
-
-        
-            
     }
 }
+        
+    
 
 #Preview {
     MapView()
@@ -99,3 +98,4 @@ struct NearObject: View {
         RoundedRectangle(cornerRadius: 16)
     }
 }
+
